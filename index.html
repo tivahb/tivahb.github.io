@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<link rel="icon" type="image/png" href="tivahbslogo.png" />
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>tivahb's epic site</title>
+		<!-- Load Tailwind CSS -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<!-- Load Roboto Mono for all text (Monospace style) -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- Load Font Awesome for social media icons -->
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+		/>
+
+		<style>
+																								/* define custom theme colors and font families for tailwind */
+																								tailwind.config = {
+																								    theme: {
+																								        extend: {
+																								            colors: {
+																								                'primary-dark': '#111111',
+																								                'secondary-dark': '#1a1a1a',
+																								                /* accent color: electric purple */
+																								                'text-neon': '#b300ff',
+																								                'box-bg': '#0a0a0a',
+																								                /* link color: bright yellow-green */
+																								                'link-color': '#ccff00',
+																								            },
+																								            fontFamily: {
+																								                /* all text, including headings, will use roboto mono (monospace) */
+																								                'sans': ['"roboto mono"', 'monospace'],
+																								            },
+																								            boxShadow: {
+																								                /* custom shadow to mimic the thick 3d border effect */
+																								                'retro-dark': '5px 5px 0px 0px rgba(0,0,0,0.5)',
+																								                'retro-neon': '0 0 8px #ccff00, 0 0 10px #ccff00',
+																								            }
+																								        }
+																								    }
+																								}
+
+																								/* custom background - now just a simple dark color */
+																								body {
+																								    background-color: #111111;
+
+																								    min-height: 100vh;
+																								    color: #ffffff;
+																								    /* applying the monospace font to the entire body */
+																								    font-family: 'roboto mono', monospace;
+																								}
+
+																								/* custom double-line border for the main content box */
+																								.content-box {
+																								    border: 4px solid #333;
+																								    outline: 2px solid var(--text-neon); /* outer purple line */
+																								    outline-offset: -8px; /* offset to create space between lines */
+																								    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8) inset;
+																								}
+
+																								/* simple monospace style for the title */
+																								.retro-title {
+																								    font-size: 3rem;
+																								    color: var(--text-neon);
+																								    text-shadow: 0 0 5px var(--text-neon);
+																								}
+
+																								/* flashing/pulsing animation for secondary headings */
+																								@keyframes pulse-neon {
+																								    0% { opacity: 1; }
+																								    50% { opacity: 0.7; }
+																								    100% { opacity: 1; }
+																								}
+
+																								.flashing-heading {
+																								    animation: pulse-neon 1.5s infinite alternate;
+																								}
+
+																								/* navigation button styles (simplified: no borders/box-shadow, only scale/glow effects) */
+																								.nav-btn {
+																								    /* base button styles - just text and padding */
+																								    @apply px-4 py-2 text-white text-sm uppercase tracking-wider;
+																								    /* transition setup for smooth scaling */
+																								    transition: all 0.1s ease-out;
+																								    transform: scale(1); /* Start at normal size */
+																								    will-change: transform, color, text-shadow;
+																								}
+
+																								/* HOVER: Enlarge and glow */
+																								.nav-btn:hover {
+																								    color: var(--link-color);
+
+																								    /* Enlarge effect */
+																								    transform: scale(1.1);
+																								    /* Add a subtle neon text glow */
+																								    text-shadow: 0 0 8px var(--link-color);
+																								}
+
+																								/* ACTIVE: Shrink (click animation) */
+																								.nav-btn:active {
+																								    /* Shrink slightly on click */
+																								    transform: scale(0.95);
+																								    color: var(--text-neon);
+																								    text-shadow: 0 0 10px var(--text-neon);
+																								}
+
+																								/* active nav tab style for the current page */
+																								.nav-btn.active {
+																								    color: var(--text-neon);
+																								    text-shadow: 0 0 10px var(--text-neon);
+																								}
+
+																								/* DEFAULT (Desktop/Large Screen) STYLES */
+									.retro-title {
+									    width: 600px;
+									    height: 150px;
+
+									    margin-bottom: 0px;
+
+									    /* Image source and display settings (kept the same) */
+									    background-image: url('textlogo.png');
+									    background-repeat: no-repeat;
+									    background-size: contain;
+									    background-position: center;
+
+									    /* Centering and hiding text (kept the same) */
+									    margin-left: auto;
+									    margin-right: auto;
+									    text-indent: -9999px;
+									    overflow: hidden;
+									    font-size: 0;
+									}
+
+									/* MEDIA QUERY: Apply fluid sizing for ALL screens 1024px or smaller.
+									   This covers mobile, tablet, and smaller monitors.
+									*/
+									@media (max-width: 1024px) {
+									    .retro-title {
+									        /* Fluid Sizing */
+									        width: 90vw;    /* 90% of the viewport width */
+									        max-width: 600px; /* Never larger than its original desktop size */
+
+									        /* Calculated height based on the 4:1 logo ratio */
+									        height: 22.5vw;
+									    }
+									}
+
+
+
+															/* --- 2. COMMON BUTTON STYLES (for <a class="nav-btn">) --- */
+															.nav-btn {
+															    /* Set the final screen size (85px wide, 33px high) */
+															    width: 85px;
+															    height: 33px;
+
+															    display: block !important;
+
+															    /* Ensures the 410x160 image scales perfectly into 85x33 */
+															    background-size: 100% 100%;
+															    background-repeat: no-repeat;
+
+															    /* Hide the button text */
+															    text-indent: -9999px;
+															    overflow: hidden;
+															    font-size: 0;
+
+															    padding: 0 !important;
+
+															    /* Set up transition for the press effect */
+															    transition: transform 0.08s ease-out;
+															}
+
+															/* --- 3. BUTTON PRESS EFFECT (Shrink & Pop) --- */
+															.nav-btn:active {
+															    transform: scale(0.95);
+															}
+
+
+															/* --- 4. INDIVIDUAL BUTTON IMAGES (Using new confirmed file names) --- */
+															.hmbtn {
+															    background-image: url('hmbtn.png');
+															}
+
+															.gmsbtn {
+															    background-image: url('gmsbtn.png');
+															}
+
+															.blgbtn {
+															    background-image: url('blgbtn.png');
+															}
+
+															.cmntbt {
+															    background-image: url('cmntbt.png');
+															}
+
+																		a {
+			    /* text-gray-400: Light gray text color */
+			    color: #9ca3af !important;
+			    /* underline: Always show the underline */
+			    text-decoration: underline !important;
+			    /* Ensures the text is not bold or thin due to other CSS */
+			    font-weight: 400;
+			}
+
+			/* Visited state: Uses the same default gray color */
+			a:visited {
+			    color: #9ca3af;
+			    text-decoration: underline;
+			}
+
+			/* hover:text-white: Changes color to white when hovering */
+			a:hover {
+			    color: #ffffff !important;
+			    text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body class="p-4 md:p-8">
+		<!-- page container -->
+		<div class="max-w-6xl mx-auto">
+			<!-- header / title (T IS NOW LOWERCASE) -->
+			<header class="text-center pt-4">
+				<h1 class="retro-title leading-none">tivahb</h1>
+			</header>
+
+			<!-- navigation bar (updated links) -->
+			<nav class="flex justify-center space-x-2 md:space-x-2 mb-8">
+				<a href="/" class="nav-btn hmbtn">Home</a>
+				<a href="games" class="nav-btn gmsbtn active">Games</a>
+				<a href="blog" class="nav-btn blgbtn">Blog</a>
+				<a href="community" class="nav-btn cmntbt">Community</a>
+			</nav>
+
+			<!-- new horizontal social icon bar (updated links) -->
+			<div
+				class="flex justify-center space-x-10 py-4 mb-10 bg-secondary-dark border-y-2 border-gray-700"
+			>
+				<!-- discord icon -->
+				<a
+					href="https://discord.gg/Ea9Yt59Fwk"
+					title="Discord"
+					class="transition duration-200 hover:scale-110"
+					target="_blank"
+				>
+					<i
+						class="fab fa-discord text-5xl text-blue-400 hover:text-white"
+					></i>
+				</a>
+				<!-- youtube icon -->
+				<a
+					href="https://youtube.com/@tivahb"
+					title="Youtube Channel"
+					class="transition duration-200 hover:scale-110"
+					target="_blank"
+				>
+					<i
+						class="fab fa-youtube text-5xl text-red-500 hover:text-white"
+					></i>
+				</a>
+				<!-- itch.io icon -->
+				<a
+					href="https://tivahb.itch.io/"
+					title="Itch.io Profile"
+					class="transition duration-200 hover:scale-110"
+					target="_blank"
+				>
+					<i
+						class="fab fa-itch-io text-5xl text-red-700 hover:text-white"
+					></i>
+				</a>
+			</div>
+
+			<!-- main content box (two-column grid on desktop: 2/3 for content, 1/3 for updates) -->
+			<main class="content-box bg-box-bg p-4 md:p-8">
+				<div class="md:grid md:grid-cols-3 md:gap-8">
+					<!-- column 1: welcome & about (2/3 width - widest column) -->
+					<section
+						class="md:col-span-2 mb-8 md:mb-0 md:pr-6 md:border-r-2 border-gray-700"
+					>
+						<h2
+							class="text-4xl text-text-neon border-b-2 border-gray-700 pb-2 mb-4 flashing-heading"
+						>
+							Welcome To My Website!
+						</h2>
+
+						<!-- intro paragraphs (RAW, UNCAPITALIZED CONTENT - AS REQUESTED) -->
+						<p class="text-base mb-4">
+							hi, im tivahb! welcome to my little corner of the
+							web. i make games, mess with random projects, post
+							videos, and do whatever cool ideas hit me >:) right
+							now i’m doing whatever the heck i want lol.
+						</p>
+						<p class="text-base mb-6">
+							you can follow me, DM me, or check out the stuff i
+							post ;) there’s links to my socials and projects,
+							check em out!
+						</p>
+						<p class="text-base mb-6">
+							my goal? make stuff so cool (or funny) that people
+							actually remember it. anyone who doubts me… well,
+							they’re about to get reduced to SHREDS!!
+							muahahahahahahahah >:)
+						</p>
+
+						<!-- updated email line here -->
+						<p class="text-base">
+							wanna send me some ideas for a game or video?
+							<a
+								href="mailto:bhavit.pahuja@gmail.com"
+								class="text-link-color underline hover:text-text-neon"
+							>
+								email me! (bhavit.pahuja@gmail.com)
+							</a>
+						</p>
+					</section>
+
+					<!-- column 2: news (1/3 width - rightmost column) -->
+					<aside
+						class="md:col-span-1 border-t-2 md:border-t-0 border-gray-700 md:pl-6 pt-4 md:pt-0"
+					>
+						<h2
+							class="text-4xl text-text-neon border-b-2 border-gray-700 pb-2 mb-4"
+						>
+							News
+						</h2>
+
+						<div class="h-80 overflow-y-auto">
+							<div class="mb-6">
+								<p class="text-gray-400 text-xs mb-1">
+									28th November 2025
+								</p>
+								<ul class="list-disc ml-4 text-sm space-y-0.5">
+									<li>
+										<strong>Update on inactivity</strong>
+										<br />
+										Hey there guys! I know I haven't been
+										active lately and I haven't even posted
+										the weekly devlog #2. I was actually
+										quite preoccupied with school and stuff
+										so yeah. I'm gonna try to get the 2nd
+										weekly devlog up soon, so keep an eye
+										out for that! I guess that's it for now.
+										See ya!
+									</li>
+								</ul>
+							</div>
+
+							<div class="mb-6">
+								<p class="text-gray-400 text-xs mb-1">
+									10th November 2025
+								</p>
+								<ul class="list-disc ml-4 text-sm space-y-0.5">
+									<li>
+										<strong>
+											Weekly Devlog #1 Released!
+										</strong>
+										<br />
+										Hey everyone! The Weekly Devlog #1 for
+										OVERCHARGE has released. Go check it out
+										in the blog page!
+									</li>
+								</ul>
+							</div>
+
+							<div class="mb-6">
+								<p class="text-gray-400 text-xs mb-1">
+									7th November 2025
+								</p>
+								<ul class="list-disc ml-4 text-sm space-y-0.5">
+									<li>
+										<strong>My Website Is Released!</strong>
+										<br />
+										that’s right, people :d — i just
+										launched my website today ;) now you can
+										check out my games, projects, videos,
+										and whatever random stuff i get up to
+										>:d
+										<br />
+										<br />
+										go explore, click links, and see what’s
+										new! anyone who doubts how cool this
+										site is… well, prepare to be amazed >:)
+									</li>
+								</ul>
+							</div>
+						</div>
+					</aside>
+				</div>
+			</main>
+
+			<!-- footer (optional, but good practice) -->
+			<footer class="text-center text-xs text-gray-500 mt-8 py-4">
+				&copy; 2025 Tivahb. All Rights Reserved. | Built with intense
+				coding and with the help of a friend (
+				<a
+					href="https://rockrhead.com/"
+					class="text-gray-400 hover:text-white underline"
+					target="_blank"
+				>
+					rockrhead
+				</a>
+				) :D
+			</footer>
+		</div>
+	</body>
+</html>

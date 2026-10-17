@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ERROR: File Missing</title>
+		<!-- FAVICON ADDED BACK -->
+		<link rel="icon" type="image/png" href="tivahbslogo.png" />
+		<!-- Load Tailwind CSS -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<!-- Load Roboto Mono for all text (Monospace style) -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<style>
+			/* Define custom theme colors and font families for Tailwind */
+			tailwind.config = {
+			    theme: {
+			        extend: {
+			            colors: {
+			                'primary-dark': '#111111',
+			                'secondary-dark': '#1a1a1a',
+			                /* accent color: electric purple */
+			                'text-neon': '#b300ff',
+			                'box-bg': '#0a0a0a',
+			                /* link color: bright yellow-green */
+			                'link-color': '#ccff00',
+			            },
+			            fontFamily: {
+			                'sans': ['"roboto mono"', 'monospace'],
+			            },
+			            boxShadow: {
+			                'retro-neon-glow': '0 0 10px rgba(179, 0, 255, 0.8), 0 0 20px rgba(179, 0, 255, 0.5)',
+			                'warning-glow': '0 0 8px #ccff00, 0 0 10px #ccff00',
+			            }
+			        }
+			    }
+			}
+
+			/* Custom dark background and font */
+			body {
+			    background-color: #111111;
+			    min-height: 100vh;
+			    color: #ffffff;
+			    font-family: 'roboto mono', monospace;
+			    display: flex; /* Centers the content */
+			    justify-content: center;
+			    align-items: center;
+			    padding: 2rem;
+			}
+
+			/* Glitch effect for the main error code */
+			@keyframes glitch {
+			    0% { text-shadow: 2px 0 red, -2px 0 blue; transform: translate(0); }
+			    25% { text-shadow: -2px 0 red, 2px 0 blue; transform: translate(0); }
+			    50% { text-shadow: 4px 0 red, -4px 0 blue; transform: translate(0); }
+			    75% { text-shadow: -2px 0 red, 2px 0 blue; transform: translate(0); }
+			    100% { text-shadow: 2px 0 red, -2px 0 blue; transform: translate(0); }
+			}
+
+			.glitch-text {
+			    animation: glitch 0.5s infinite alternate;
+			    letter-spacing: 0.2em; /* Spreads out the text for effect */
+			}
+
+			/* The main error box styling - simple purple border/glow */
+			.error-box {
+			    border: 3px solid var(--text-neon);
+			    box-shadow: 0 0 10px var(--text-neon);
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Main error container -->
+		<div
+			class="error-box p-8 bg-box-bg max-w-xl w-full text-center rounded-lg"
+		>
+			<!-- ERROR CODE - Glitch Style is applied here -->
+			<h1 class="text-7xl font-bold text-text-neon mb-4 glitch-text">
+				404
+			</h1>
+
+			<!-- Error Message (Simple Text Content) -->
+			<h2 class="text-3xl text-link-color mb-8">FILE NOT FOUND</h2>
+
+			<!-- Minimal explanatory text (Simple Text Content) -->
+			<p class="text-lg text-gray-400 mb-8">
+				The link you followed is broken, or the page doesn't exist yet!
+			</p>
+
+			<!-- Back to Home Button -->
+			<a
+				href="/"
+				class="inline-block px-6 py-3 text-lg font-bold uppercase tracking-widest text-primary-dark bg-text-neon rounded-full hover:bg-link-color transition duration-300 shadow-retro-neon-glow hover:shadow-warning-glow"
+			>
+				&gt; GO HOME &lt;
+			</a>
+		</div>
+	</body>
+</html>
